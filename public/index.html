@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0e">
+<meta name="robots" content="index,follow">
+<meta name="description" content="Aura Clinic — косметология в Новосибирске. Индивидуальный подход, консультации и процедуры для ухода за кожей.">
+<title>Aura Clinic — косметология в Новосибирске</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0c0e;--paper:#17191d;--ink:#f2eee7;--mut:#aaa39a;--line:#303238;--gold:#c0a078;--gold2:#dfc092;--ok:#9da995;--bad:#e5a19b;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{--px:max(clamp(18px,4vw,48px),calc((100vw - 1160px)/2));margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans);padding:0 var(--px) 120px;overflow-x:hidden}
+body::before{content:"";position:fixed;z-index:-1;top:-160px;right:-140px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#c0a07845,transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:-.02em;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+em{color:var(--gold2);font-style:italic}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:16px}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:37px;height:37px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font:italic 22px var(--serif)}
+.bname{font:600 25px var(--serif)}.bname span{color:var(--gold)}
+.gear{width:42px;height:42px;border-radius:50%;border:1px solid #625746;color:var(--gold2);font-size:18px}
+.hero{position:relative;padding:26px 0 8px;animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+.art{position:absolute;right:-70px;top:-6px;width:290px;height:290px;z-index:-1;pointer-events:none}
+.art i{position:absolute;border-radius:50%;display:block}
+.r1{inset:0;border:1px solid #c6a77a66;box-shadow:0 0 80px #b99a721c,inset 0 0 70px #b99a7210;animation:turn 28s linear infinite}
+.r2{inset:20%;border:1px solid #d7bd9566;animation:turn 22s linear infinite reverse}
+.r1::after{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--gold2);top:-4px;left:50%;box-shadow:0 0 16px var(--gold2)}
+.core{inset:34%;background:radial-gradient(circle at 35% 30%,#e0c49a88,#80684b44 45%,transparent 72%);filter:blur(2px);animation:pulse 7s ease-in-out infinite alternate}
+.orb{width:38px;height:38px;left:8%;top:12%;background:#c9aa7a55;filter:blur(14px);animation:float 9s ease-in-out infinite alternate}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold2);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
+h1{font-size:clamp(40px,12.5vw,58px);margin:18px 0 16px;max-width:11em}
+.hero p{color:var(--mut);margin:0 0 20px;max-width:34ch}
+.cards{display:flex;gap:10px;margin:0 0 4px}.fc{flex:1;background:#1b1d21;border:1px solid #4b4032;border-radius:16px;padding:13px 15px;animation:float 6s ease-in-out infinite alternate}.fc:last-child{animation-delay:-3s}
+.fc strong{display:block;font:500 20px var(--serif);color:var(--gold2)}.fc span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.note{display:flex;align-items:center;gap:12px;margin:18px 0 0;color:var(--mut);font-size:12px}.note::before{content:"";height:1px;width:34px;background:var(--gold);flex:none}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;display:flex;gap:4px;margin:22px calc(-1*var(--px)) 24px;padding:6px var(--px);overflow-x:auto;background:#0b0c0ef2;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:11px 12px;font-weight:700;font-size:13px;color:var(--mut);border-bottom:2px solid transparent}.tabs button.on{color:var(--ink);border-color:var(--gold)}
+main{animation:fade .35s ease}
+h3{font-size:22px;margin:30px 0 12px}h3:first-child{margin-top:0}h2{font-size:32px;margin:14px 0}
+.lead{color:var(--mut);margin:0 0 22px}
+.svc{display:block;width:100%;text-align:left;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:12px;transition:border-color .25s,transform .15s}
+.svc:active,.time:active,.date:active{transform:scale(.97)}.svc.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset,0 18px 50px #c0a07814}
+.sn{font:italic 16px var(--serif);color:var(--gold);margin-bottom:12px}.svc h3{margin:0 0 8px;font-size:24px}.svc p{color:var(--mut);font-size:13px;line-height:1.65;margin:0 0 14px;max-width:88%}
+.price{display:inline-flex;padding:6px 12px;background:#28231d;color:var(--gold2);border-radius:30px;font-size:12px;font-weight:700}
+.go{position:absolute;right:20px;bottom:22px;color:var(--gold2);font-size:20px}
+.row{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 8px;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+.date{flex:none;width:62px;padding:10px 0;background:var(--paper);border:1px solid var(--line);border-radius:14px;text-align:center;display:flex;flex-direction:column}
+.date b{font:500 24px var(--serif)}.date small{color:var(--mut);font-size:11px}.date.on{border-color:var(--gold);background:#28231d}.date.on small{color:var(--gold2)}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}.time{padding:10px 17px;background:var(--paper);border:1px solid var(--line);border-radius:999px;font-weight:700;font-size:14px}.time.on{background:var(--gold);border-color:var(--gold);color:#171513}
+label{display:block;font-size:12px;font-weight:700;color:#c6bdaf;margin:14px 0 7px}
+input,select,textarea{width:100%;background:#202227;border:1px solid #41434a;border-radius:12px;padding:13px 14px;outline:0}input:focus,select:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:84px;resize:vertical}input::placeholder,textarea::placeholder{color:#8e8a84}
+.hint{font-size:11px;color:var(--mut);margin:12px 0 0;text-align:center}.empty{color:var(--mut);padding:14px 0}
+.cta{position:fixed;left:18px;right:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;background:var(--gold);color:#171513;font-weight:700;font-size:15px;padding:17px;border-radius:999px;box-shadow:0 12px 34px #c0a07840;animation:glow 2.8s ease-in-out infinite}
+.cta:disabled{background:#26282d;color:var(--mut);box-shadow:none;animation:none}
+.btn{padding:10px 16px;border-radius:999px;border:1px solid var(--gold);background:var(--gold);color:#171513;font-weight:700;font-size:13px}.btn.ghost{background:none;color:var(--ink);border-color:#625746}.btn.bad{background:none;color:var(--bad);border-color:#694844}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 0}.stat{border-top:1px solid #403b34;padding-top:14px}.stat strong{display:block;font:500 38px var(--serif);color:var(--gold2)}.stat span{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.about p{color:#b9b3aa}.fine{font-size:10px;color:#8a7c75;margin-top:16px}
+.orbit{position:relative;height:230px;margin:0 0 26px;border:1px solid #b99a724d;border-radius:120px 120px 18px 18px;background:radial-gradient(ellipse at 50% 45%,#403326,#17191d 75%);display:grid;place-items:center;overflow:hidden}
+.orbit i{position:absolute;border:1px solid #c9ab7b66;border-radius:50%;width:70%;aspect-ratio:1}.orbit .a{transform:rotate(35deg) scaleY(.5);animation:none}.orbit .b{transform:rotate(-35deg) scaleY(.5)}.orbit .c{width:46%;animation:turn 30s linear infinite reverse;border-color:#d4b68d44}
+.orbit .k{width:26%;aspect-ratio:1;border:0;background:radial-gradient(circle at 35% 30%,#e0c49a99,#a3835a55 45%,#b99a7210 72%);box-shadow:0 0 70px #b99a7233;animation:pulse 7s ease-in-out infinite alternate}
+.step{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line)}.step b{font:italic 26px var(--serif);color:var(--gold);min-width:38px}.step h3{font-size:21px;margin:0 0 4px}.step p{margin:0;font-size:13px;color:var(--mut)}
+.mom{position:relative;height:150px;border-radius:20px;overflow:hidden;margin-bottom:12px;border:1px solid #34363c}.mom::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#090a0bdf,transparent 70%)}
+.mom i{position:absolute;inset:0;display:block}.m1{background:radial-gradient(ellipse at 65% 30%,#78634b,#393027 28%,#1a1b1e 70%)}.m2{background:linear-gradient(135deg,#25282a,#4c4032 48%,#17181b)}.m3{background:radial-gradient(ellipse at 30% 25%,#554532,transparent 45%),linear-gradient(145deg,#292a2b,#141518)}
+.mom i::before{content:"";position:absolute;width:150px;height:150px;border:1px solid #d5b98d77;border-radius:50%;right:-20px;top:-10px;animation:turn 30s linear infinite}
+.mom figcaption{position:absolute;z-index:1;left:18px;bottom:14px;font:italic 19px var(--serif)}.mom{margin-inline:0}
+.rev{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px;margin-bottom:12px}.stars{color:var(--gold2);letter-spacing:3px;font-size:13px;margin-bottom:14px}.rev blockquote{margin:0 0 14px;font:italic 19px/1.5 var(--serif)}.rev cite{font-style:normal;font-size:11px;color:var(--mut);font-weight:700}
+.cl{display:grid;gap:12px;margin:18px 0;font-size:14px;color:#e4d8d1}.cl span{display:flex;gap:12px}
+.foot{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--mut);display:grid;gap:6px}
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 40px;animation:sheet .38s cubic-bezier(.2,.8,.2,1)}
+.sheet>*{max-width:900px;margin-inline:auto}.sheet header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.bk{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:10px}.bk .t{font:500 18px var(--serif);margin:6px 0}.bk p{margin:4px 0;font-size:13px}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badge{font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#28231d;color:var(--gold2)}.badge.ok{background:#25301f;color:#a7c49b}.badge.no{background:#2b1d1d;color:var(--bad)}
+.ok-screen{text-align:center;padding:50px 0}.ok-screen .mark{width:76px;height:76px;margin:0 auto 20px;font-size:40px;animation:pop .6s cubic-bezier(.3,1.5,.5,1)}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:#1b1d21;border:1px solid #4b4032;color:var(--gold2);padding:12px 18px;border-radius:12px;z-index:50;max-width:90%;animation:toast .35s}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}.chip{padding:8px 14px;border-radius:999px;border:1px solid #625746;font-weight:700;font-size:13px;color:var(--mut)}.chip.on{background:var(--gold);border-color:var(--gold);color:#171513}
+.dayh{font:500 17px var(--serif);margin:20px 0 8px;color:var(--gold2)}.slot{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 14px;margin:0 6px 6px 0;font-weight:700;font-size:13px}.slot.busy{background:#28231d;border-color:var(--gold)}.slot i{font-style:normal;font-weight:400;font-size:11px;color:var(--mut);padding-right:6px}.slot button{width:22px;height:22px;border-radius:50%;background:#ffffff14;line-height:1}
+.srow{display:grid;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}.srow input{padding:11px 12px}
+a{color:var(--gold2)}:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(8px)}}@keyframes fade{from{opacity:0}}@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes pulse{from{transform:scale(.88);opacity:.55}to{transform:scale(1.12);opacity:1}}@keyframes float{to{transform:translate(8px,-10px)}}@keyframes drift{to{transform:translate(-70px,120px) scale(1.15)}}
+@keyframes glow{50%{box-shadow:0 12px 44px #c0a07888}}@keyframes sheet{from{opacity:0;transform:translateY(40px)}}@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.12)}}@keyframes toast{from{opacity:0;transform:translate(-50%,-16px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.sg,.rg,.pg,.mg,.ab,.bg{display:block}
+@media(min-width:900px){
+body{font-size:16px}.top{padding-top:22px}
+.hero{padding:64px 0 24px;display:grid;grid-template-columns:1.1fr .9fr;column-gap:40px;align-items:center}
+.hero>*:not(.art){grid-column:1}.hero p{max-width:46ch;font-size:17px}h1{font-size:clamp(56px,6.4vw,84px)}
+.art{right:-30px;top:-30px;width:520px;height:520px}.cards{max-width:520px}
+.tabs{justify-content:center;gap:18px}.tabs button{font-size:14px;padding:14px 16px}
+h2{font-size:clamp(38px,4.4vw,56px)}.lead{max-width:56ch;font-size:16px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.sg .svc{margin:0;min-height:290px}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rg .rev{margin:0}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.pg .step{flex-direction:column;gap:8px}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.mg .mom{height:280px;margin:0}
+.ab{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}.ab .orbit{height:480px;margin:0;border-radius:230px 230px 18px 18px}
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}.bg>div>h3:first-of-type{margin-top:0}
+.row{margin:0;padding:2px 0 8px}
+.cta{left:auto;right:var(--px);width:340px}
+.stats{grid-template-columns:repeat(4,1fr)}.stat strong{font-size:34px}
+.foot{grid-template-columns:auto 1fr auto;align-items:center;gap:20px}
+}
+@media(min-width:1200px){.ab .stats{grid-template-columns:1fr 1fr}.stat strong{font-size:42px}}
+.rv:not(.in){opacity:0}.rv.in{animation:rise2 .65s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes rise2{from{opacity:0;transform:translateY(26px)}}
+.rform{margin-top:34px;max-width:620px}.rform h3{margin-top:0}
+.txr textarea{min-height:46px;margin-bottom:10px}.txr label{margin:0 0 4px}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand"><span class="mark">a</span><span class="bname">Aura<span>.</span></span></div><button class="gear" id="gear" hidden aria-label="Админ-панель">⚙</button></div>
+<div class="hero">
+<div class="art" aria-hidden="true"><i class="r1"></i><i class="r2"></i><i class="core"></i><i class="orb"></i></div>
+<div class="eyebrow">Косметология · Новосибирск</div>
+<h1>Красота, в которой <em>есть вы.</em></h1>
+<p>Современная косметология с бережным отношением к вашей естественной красоте. Внимание к деталям, индивидуальный план и честные рекомендации.</p>
+<div class="cards"><div class="fc"><strong>Индивидуально</strong><span>Подход к каждой коже</span></div><div class="fc"><strong>С заботой</strong><span>На каждом этапе</span></div></div>
+<div class="note">Естественный результат начинается с заботы о себе</div>
+</div>
+<nav class="tabs" id="tabs"></nav>
+<main id="v"></main>
+<div id="ov"></div>
+<script>
+const SNAP=document.querySelector('.top').outerHTML+document.querySelector('.hero').outerHTML,TITLE0=document.title;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SV=[["01 / Уход","Чистка лица","Ультразвуковая или комбинированная чистка для ощущения свежести и более ровной текстуры кожи.","от 3 000 ₽"],["02 / Увлажнение","Биоревитализация","Процедура для интенсивного увлажнения кожи. Возможность проведения определяется после консультации.","от 8 000 ₽"],["03 / Обновление","Химические пилинги","Профессиональное обновление кожи и работа с неровным тоном, пигментацией и постакне.","от 4 500 ₽"],["04 / Тонус","Мезотерапия","Индивидуально подобранные составы для поддержки тонуса и улучшения внешнего вида кожи.","от 5 500 ₽"],["05 / Аппаратная косметология","RF-лифтинг","Аппаратная процедура для работы с упругостью кожи. Показания и ограничения уточняются на приёме.","от 6 000 ₽"]];
+const TABS=[["book","Запись"],["svc","Услуги"],["about","О клинике"],["rev","Отзывы"],["ct","Контакты"]];
+const DOW=['вс','пн','вт','ср','чт','пт','сб'],MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+let tab='book',F={svc:'',date:'',slot:'',name:'',phone:'',msg:''},done=false,B=[];
+try{B=JSON.parse(localStorage.getItem('aura_b')||'[]')}catch(_){}
+const save=()=>{try{localStorage.setItem('aura_b',JSON.stringify(B))}catch(_){}};
+const iso=d=>d.toISOString().slice(0,10);
+function days(){const o=[],n=new Date();for(let i=0;i<14;i++){const d=new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()+i));o.push(iso(d))}return o}
+function times(d){const o=[];for(let h=10;h<=20;h++){if((+d.slice(8)*7+h*3)%5===0)continue;const t=h+':00'.padStart(3,'0');const tm=(h<10?'0':'')+h+':00';if(!B.some(b=>b.date===d&&b.time===tm&&b.st!=='no'))o.push(tm)}return o}
+const dl=d=>{const x=new Date(d+'T00:00:00Z');return{w:DOW[x.getUTCDay()],n:+d.slice(8),m:MON[+d.slice(5,7)-1]}};
+function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2600)}
+function vBook(){
+ if(done)return`<div class="ok-screen"><div class="mark">a</div><h2>Заявка <em>отправлена</em></h2><p class="lead">Мы свяжемся с вами для подтверждения записи.</p><button class="btn" data-a="again">Новая запись</button></div>`;
+ const ds=days(),ts=F.date?times(F.date):[];
+ return`<div class="bg"><div><div class="eyebrow">Первый шаг</div><h2>Время уделить внимание <em>себе</em></h2><p class="lead">Выберите услугу и свободное время. Оставьте контакты — мы свяжемся с вами для подтверждения записи.</p>
+ <h3>Услуга</h3><div class="wrap">${SV.map(s=>`<button class="time ${F.svc===s[1]?'on':''}" data-a="pick" data-v="${s[1]}">${s[1]}</button>`).join('')}</div>
+ <h3>Свободное время</h3><div class="row">${ds.map(d=>{const x=dl(d);return`<button class="date ${F.date===d?'on':''}" data-a="date" data-v="${d}"><small>${x.w}</small><b>${x.n}</b><small>${x.m}</small></button>`}).join('')}</div>
+ ${F.date?`<div class="wrap" style="margin-top:12px">${ts.length?ts.map(t=>`<button class="time ${F.slot===t?'on':''}" data-a="slot" data-v="${t}">${t}</button>`).join(''):'<p class="empty">Сначала выберите услугу и дату</p>'}</div>`:'<p class="empty">Сначала выберите услугу и дату</p>'}
+ </div><div><h3>Контакты</h3><label for="name">Ваше имя</label><input id="name" maxlength="50" autocomplete="name" placeholder="Как к вам обращаться?" value="${esc(F.name)}">
+ <label for="phone">Телефон для связи</label><input id="phone" type="tel" inputmode="tel" maxlength="24" autocomplete="tel" placeholder="+7 ___ ___-__-__" value="${esc(F.phone)}">
+ <label for="msg">Комментарий (необязательно)</label><textarea id="msg" maxlength="400" placeholder="Ваш вопрос или пожелания">${esc(F.msg)}</textarea>
+ <p class="hint">Заявка будет отправлена в систему записи. Мы свяжемся с вами для подтверждения.</p></div></div>`}
+const vSvc=()=>`<div class="eyebrow">Наши направления</div><h2>Уход, который <em>подходит вам</em></h2><p class="lead">Подбираем процедуры с учётом особенностей кожи, ваших пожеланий и рекомендаций специалиста.</p><div class="sg">${SV.map(s=>`<button class="svc" data-a="go" data-v="${s[1]}"><div class="sn">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p><span class="price">${s[3]}</span><span class="go">↗</span></button>`).join('')}</div>`;
+const vAbout=()=>`<div class="ab"><div class="orbit" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i><i class="k"></i></div><div class="about"><div class="eyebrow">О клинике</div><h2>Профессионализм<br>с <em>человечным</em> подходом</h2><p>Мы — команда врачей-косметологов с медицинским образованием. Работаем с сертифицированными препаратами и подбираем процедуры с учётом индивидуальных особенностей и задач вашей кожи.</p><p>Начинаем с консультации, обсуждаем ожидания и предлагаем понятный план ухода — без навязанных процедур.</p>
+<div class="stats"><div class="stat"><strong>12</strong><span>лет опыта*</span></div><div class="stat"><strong>5 000</strong><span>довольных клиентов*</span></div><div class="stat"><strong>30</strong><span>видов процедур*</span></div><div class="stat"><strong>100%</strong><span>внимания к деталям</span></div></div>
+<p class="fine">*Показатели из исходного материала клиники — рекомендуем подтвердить перед публикацией.</p></div></div>
+<h3 style="margin-top:38px">От знакомства до <em>результата</em></h3><p class="lead">Вы понимаете, что и зачем мы делаем, на каждом этапе.</p>
+<div class="pg"><div class="step"><b>01</b><div><h3>Консультация</h3><p>Обсуждаем ваши пожелания, проводим осмотр и оцениваем состояние кожи.</p></div></div><div class="step"><b>02</b><div><h3>План ухода</h3><p>Подбираем подходящие процедуры, объясняем ожидаемый эффект и ограничения.</p></div></div><div class="step"><b>03</b><div><h3>Процедуры</h3><p>Проводим согласованные процедуры с вниманием к комфорту и безопасности.</p></div></div><div class="step"><b>04</b><div><h3>Поддержка</h3><p>Даём рекомендации по домашнему уходу и при необходимости планируем контрольный визит.</p></div></div></div>
+<h3 style="margin-top:34px">Красота начинается с <em>заботы</em></h3><p class="lead">Тёплая атмосфера, внимательные специалисты и процедуры, в которых важны комфорт и доверие.</p>
+<div class="mg"><figure class="mom"><i class="m1"></i><figcaption>Естественность — наш ориентир</figcaption></figure><figure class="mom"><i class="m2"></i><figcaption>Бережный профессиональный уход</figcaption></figure><figure class="mom"><i class="m3"></i><figcaption>Пространство для себя</figcaption></figure></div>`;
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const vRev=()=>{const ok=RV.filter(r=>r.st==='ok').sort((a,b)=>b.at-a.at);return`<div class="eyebrow">Впечатления клиентов</div><h2>Тёплые слова — <em>лучшая оценка</em></h2><br><div class="rg">${ok.map(r=>`<article class="rev"><div class="stars">${stars(r.rating)}</div><blockquote>«${esc(r.text)}»</blockquote><cite>${esc(r.name)} · ${new Date(r.at).toLocaleDateString('ru-RU')}</cite></article>`).join('')}</div>${ok.length?'':'<p class="empty">Пока нет опубликованных отзывов. Станьте первым!</p>'}<div class="rform"><h3>Оставить отзыв</h3><label for="rname">Ваше имя</label><input id="rname" maxlength="50" autocomplete="name" placeholder="Как к вам обращаться?" value="${esc(RF.name)}"><label>Оценка</label><div class="wrap">${[1,2,3,4,5].map(n=>`<button class="time ${RF.rating===n?'on':''}" data-a="rate" data-v="${n}" aria-label="${n} из 5">${'★'.repeat(n)}</button>`).join('')}</div><label for="rtext">Ваш отзыв</label><textarea id="rtext" maxlength="1000" placeholder="Расскажите, как всё прошло (от 5 символов)">${esc(RF.text)}</textarea><br><button class="btn" data-a="rsend">Отправить отзыв</button><p class="hint" style="text-align:left">Отзыв появится на сайте после проверки администратором.</p></div>`};
+const vCt=()=>`<h2>Время уделить внимание <em>себе</em></h2><div class="cl"><span>⌖ ${esc(CF.addr)}</span><span>◷ ${esc(CF.hours)}</span><span>✉ ${esc(CF.phone)}</span></div><button class="btn" data-a="tg">Написать в Telegram ${esc(CF.tg)} ↗</button>`;
+function render(){
+ $('#tabs').innerHTML=TABS.filter(t=>!CF.hidden.includes(t[0])).map(t=>`<button class="${tab===t[0]?'on':''}" data-a="tab" data-v="${t[0]}">${t[1]}</button>`).join('');
+ const f=document.querySelector('main');f.innerHTML=({book:vBook,svc:vSvc,about:vAbout,rev:vRev,ct:vCt})[tab]()+`<div class="foot"><b style="font:500 20px var(--serif);color:var(--ink)">Aura<span style="color:var(--gold)">.</span> Clinic</b><span>© ${new Date().getFullYear()} Aura Clinic · Новосибирск</span><span>Имеются противопоказания. Необходима консультация специалиста.</span></div>`;
+ document.querySelectorAll('.cta').forEach(x=>x.remove());
+ if(tab==='book'&&!done){const ok=F.svc&&F.slot&&F.name.trim().length>1&&F.phone.replace(/\D/g,'').length>=7;const b=document.createElement('button');b.className='cta';b.dataset.a='send';b.disabled=!ok;b.innerHTML='Отправить заявку ↗';document.body.append(b)}
+ applyTx();reveal()
+}
+function sync(){F.name=($('#name')||{}).value??F.name;F.phone=($('#phone')||{}).value??F.phone;F.msg=($('#msg')||{}).value??F.msg}
+function upd(){const ok=F.svc&&F.slot&&F.name.trim().length>1&&F.phone.replace(/\D/g,'').length>=7,b=$('.cta');if(b)b.disabled=!ok}
+document.addEventListener('input',e=>{if(['name','phone','msg'].includes(e.target.id)){sync();upd()}});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
+ if(a!=='tab'&&tab==='book')sync();
+ if(a==='tab'){tab=v;render();scrollTo({top:0})}
+ else if(a==='pick'){F.svc=v;render()}
+ else if(a==='go'){F.svc=v;tab='book';render();scrollTo({top:0,behavior:'smooth'})}
+ else if(a==='date'){F.date=v;F.slot='';render()}
+ else if(a==='slot'){F.slot=v;render()}
+ else if(a==='again'){F={svc:'',date:'',slot:'',name:'',phone:'',msg:''};done=false;render()}
+ else if(a==='tg'){const u='https://t.me/'+CF.tg.replace('@','');window.open(u,'_blank','noopener')}
+ else if(a==='send'){B.push({id:Date.now(),svc:F.svc,date:F.date,time:F.slot,name:F.name.trim(),phone:F.phone.trim(),msg:F.msg.trim(),st:'new'});save();done=true;render();scrollTo({top:0})}
+ else if(a==='close'){$('#ov').innerHTML=''}
+ else if(a==='login'){if($('#pin').value===CF.pin)admin();else toast('Неверный код доступа')}
+ else if(a==='st'){const b=B.find(x=>x.id==el.dataset.id);if(b){b.st=v;save();admin()}}
+ else if(a==='del'){B=B.filter(x=>x.id!=el.dataset.id);save();admin()}
+});
+$('#gear').onclick=()=>{$('#ov').innerHTML=`<div class="sheet"><header><h2>Панель управления</h2><button class="gear" data-a="close">×</button></header><label for="pin">Код доступа</label><input id="pin" type="password" inputmode="numeric" placeholder="Введите PIN-код"><br><br><button class="btn" data-a="login">Войти</button><p class="hint" style="text-align:left">Данные хранятся в этом браузере.</p></div>`};
+function admin(){const L={new:'Новая',ok:'Подтверждена',no:'Отклонена'};
+ $('#ov').innerHTML=`<div class="sheet"><header><h2>Заявки <em>${B.length}</em></h2><button class="gear" data-a="close">×</button></header>${B.length?[...B].reverse().map(b=>{const x=dl(b.date);return`<div class="bk"><span class="badge ${b.st}">${L[b.st]}</span><p class="t">${x.w}, ${x.n} ${x.m} · ${b.time}</p><p><b>${esc(b.name)}</b> · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a></p><p>${esc(b.svc)}</p>${b.msg?`<p style="color:var(--mut)">«${esc(b.msg)}»</p>`:''}<div class="acts">${b.st==='new'?`<button class="btn" data-a="st" data-v="ok" data-id="${b.id}">Подтвердить</button><button class="btn bad" data-a="st" data-v="no" data-id="${b.id}">Отклонить</button>`:''}<button class="btn ghost" data-a="del" data-id="${b.id}">Удалить</button></div></div>`}).join(''):'<p class="empty">Пока заявок нет.</p>'}</div>`}
+/* ---- расширенная админ-панель ---- */
+const CF={addr:'г. Новосибирск, ул. Ленина, 1',hours:'Ежедневно, 10:00–21:00',phone:'+7 (383) 000-00-00',tg:'@aura_nsk',hidden:[],tx:{},th:{},pin:'2468'},HRS=Array.from({length:11},(_,i)=>(i+10)+':00');
+let SL=[],AT='req',AF='new',AH=new Set(),AD='';
+function saveCfg(){try{localStorage.setItem('aura_cfg',JSON.stringify({sv:SV,c:CF,sl:SL}))}catch(_){}}
+(function(){let ok=false;try{const s=JSON.parse(localStorage.getItem('aura_cfg')||'null');if(s){ok=true;if(s.sv&&s.sv.length){SV.length=0;SV.push(...s.sv.filter(x=>x[1]!=='Массаж лица'))}Object.assign(CF,s.c||{});SL=s.sl||[]}}catch(_){}
+if(!ok){const n=new Date();for(let i=0;i<14;i++){const d=iso(new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()+i)));for(let h=10;h<=20;h++)if((+d.slice(8)*7+h*3)%5)SL.push(d+' '+h+':00')}}})();
+function times(d){return SL.filter(s=>s.startsWith(d)).map(s=>s.slice(11)).filter(t=>!B.some(b=>b.date===d&&b.time===t&&b.st!=='no')).sort()}
+function days(){const t=iso(new Date());return[...new Set(SL.map(s=>s.slice(0,10)).filter(d=>d>=t&&times(d).length))].sort()}
+const svRow=(s,i)=>`<div class="srow" data-i="${i}"><input class="f0" placeholder="Категория, например 07 / Уход" value="${esc(s[0])}"><input class="f1" placeholder="Название" value="${esc(s[1])}"><input class="f3" placeholder="Цена, например от 3 000 ₽" value="${esc(s[3])}"><input class="f2" placeholder="Описание" value="${esc(s[2])}"><div class="acts"><button class="btn" data-a="svsave">${i<0?'Добавить':'Сохранить'}</button>${i<0?'':'<button class="btn bad" data-a="svdel">Удалить</button>'}</div></div>`;
+function aReq(){const t=iso(new Date()),L={new:'Новая',ok:'Подтверждена',no:'Отклонена'};let l=B.filter(b=>AF==='new'?b.st==='new':AF==='ok'?b.st==='ok'&&b.date>=t:true).sort((a,b)=>AF==='all'?b.id-a.id:(a.date+a.time<b.date+b.time?-1:1));
+ return`<div class="chips">${[['new','Новые'],['ok','Предстоящие'],['all','Все']].map(c=>`<button class="chip ${AF===c[0]?'on':''}" data-a="af" data-v="${c[0]}">${c[1]}</button>`).join('')}</div>`+(l.length?l.map(b=>{const x=dl(b.date);return`<div class="bk"><span class="badge ${b.st}">${L[b.st]}</span><p class="t">${x.w}, ${x.n} ${x.m} · ${b.time}</p><p><b>${esc(b.name)}</b> · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a></p><p>${esc(b.svc)}</p>${b.msg?`<p style="color:var(--mut)">«${esc(b.msg)}»</p>`:''}<div class="acts">${b.st==='new'?`<button class="btn" data-a="st" data-v="ok" data-id="${b.id}">Подтвердить</button><button class="btn bad" data-a="st" data-v="no" data-id="${b.id}">Отклонить</button>`:''}<button class="btn ghost" data-a="del" data-id="${b.id}">Удалить</button></div></div>`}).join(''):'<p class="empty">Здесь пусто.</p>')}
+function aSl(){const g={};SL.forEach(s=>(g[s.slice(0,10)]||=[]).push(s.slice(11)));
+ return`<h3>Добавить окошки</h3><input type="date" id="sd" min="${iso(new Date())}" value="${AD}"><div class="wrap" style="margin-top:10px">${[...new Set([...HRS,...AH])].sort().map(t=>`<button class="time ${AH.has(t)?'on':''}" data-a="ah" data-v="${t}">${t}</button>`).join('')}</div><div style="display:flex;gap:8px;margin-top:10px"><input type="time" id="ct"><button class="btn ghost" data-a="addct">+ своё</button></div><button class="btn" style="width:100%;margin-top:12px;padding:14px" data-a="addsl">Открыть окошки${AH.size?' ('+AH.size+')':''}</button><h3>Расписание</h3>`+(Object.keys(g).sort().map(d=>{const x=dl(d);return`<div class="dayh">${x.w}, ${x.n} ${x.m}</div>`+g[d].sort().map(t=>{const b=B.find(b=>b.date===d&&b.time===t&&b.st!=='no');return`<span class="slot ${b?'busy':''}">${t}${b?`<i>${esc(b.name)}</i>`:`<button data-a="delsl" data-v="${d} ${t}" aria-label="Удалить">×</button>`}</span>`}).join('')}).join('')||'<p class="empty">Окошек нет. Добавьте выше.</p>')}
+const aSv=()=>`<p class="hint" style="text-align:left;margin:0 0 12px">Изменения сразу появятся в записи и во вкладке «Услуги».</p>`+SV.map(svRow).join('')+'<h3>Новая услуга</h3>'+svRow(['','','',''],-1);
+const aSet=()=>`<h3>Контакты</h3>${[['sa','Адрес','addr'],['sh','Часы работы','hours'],['sp','Телефон','phone'],['st','Telegram клиники','tg']].map(f=>`<label for="${f[0]}">${f[1]}</label><input id="${f[0]}" value="${esc(CF[f[2]])}">`).join('')}<br><button class="btn" data-a="setsave">Сохранить контакты</button>`;
+const aBk=()=>`<h3>Резервная копия</h3><p class="lead">Скопируйте текст ниже и сохраните. Чтобы восстановить данные, вставьте копию в поле и нажмите «Восстановить».</p><textarea id="bkt" style="min-height:180px;font-size:11px">${esc(JSON.stringify({b:B,sv:SV,c:CF,sl:SL,rv:RV}))}</textarea><div class="acts"><button class="btn" data-a="bkcopy">Скопировать</button><button class="btn ghost" data-a="bkimp">Восстановить</button></div>`;
+function admin(){const T=[['req','Заявки'],['sl','Окошки'],['sv','Услуги и цены'],['set','Контакты'],['rv','Отзывы'],['tx','Тексты сайта'],['ds','Оформление'],['bk','Копия']];
+ $('#ov').innerHTML=`<div class="sheet"><header><h2>Панель <em>управления</em></h2><button class="gear" data-a="close">×</button></header><div class="chips">${T.map(t=>`<button class="chip ${AT===t[0]?'on':''}" data-a="atab" data-v="${t[0]}">${t[1]}${t[0]==='req'?' '+B.filter(b=>b.st==='new').length:t[0]==='rv'?' '+RV.filter(r=>r.st==='pending').length:''}</button>`).join('')}</div>${({req:aReq,sl:aSl,sv:aSv,set:aSet,rv:aRv,tx:aTx,ds:aDs,bk:aBk})[AT]()}</div>`}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v,row=el.closest('.srow');
+ if(a==='close')render();
+ else if(a==='atab'){AT=v;admin()}else if(a==='af'){AF=v;admin()}
+ else if(a==='ah'){AD=$('#sd').value;AH.has(v)?AH.delete(v):AH.add(v);admin()}
+ else if(a==='addct'){AD=$('#sd').value;const t=$('#ct').value;if(t)AH.add(t);admin()}
+ else if(a==='addsl'){const d=$('#sd').value;if(!d||!AH.size)return toast('Выберите дату и время');AH.forEach(t=>{const s=d+' '+t;if(!SL.includes(s))SL.push(s)});AH.clear();AD=d;saveCfg();toast('Окошки добавлены');admin()}
+ else if(a==='delsl'){SL=SL.filter(s=>s!==v);saveCfg();admin()}
+ else if(a==='svsave'){const i=+row.dataset.i,n=[...'0123'].map(k=>row.querySelector('.f'+k).value.trim());if(!n[1]||!n[3])return toast('Укажите название и цену');if(i<0)SV.push(n);else SV[i]=n;saveCfg();toast('Сохранено');admin()}
+ else if(a==='svdel'){const i=+row.dataset.i;if(SV.length<2)return toast('Должна остаться хотя бы одна услуга');if(F.svc===SV[i][1])F.svc='';SV.splice(i,1);saveCfg();admin()}
+ else if(a==='setsave'){CF.addr=$('#sa').value.trim()||CF.addr;CF.hours=$('#sh').value.trim()||CF.hours;CF.phone=$('#sp').value.trim()||CF.phone;CF.tg=$('#st').value.trim()||CF.tg;saveCfg();toast('Контакты сохранены')}
+ else if(a==='bkcopy'){const t=$('#bkt');t.select();try{navigator.clipboard.writeText(t.value);toast('Скопировано')}catch(_){toast('Выделите и скопируйте текст вручную')}}
+ else if(a==='bkimp'){try{const o=JSON.parse($('#bkt').value);B=o.b||[];SV.length=0;SV.push(...o.sv);Object.assign(CF,o.c||{});SL=o.sl||[];RV=o.rv||RV;save();saveCfg();saveRv();toast('Данные восстановлены');applyTh();render();admin()}catch(_){toast('Не удалось прочитать копию')}}
+});
+$('#gear').onclick=()=>{$('#ov').innerHTML=`<div class="sheet"><header><h2>Панель управления</h2><button class="gear" data-a="close">×</button></header><label for="pin">Код доступа</label><input id="pin" type="password" inputmode="numeric" placeholder="Введите PIN-код"><br><br><button class="btn" data-a="login">Войти</button><p class="hint" style="text-align:left">Данные хранятся в этом браузере.</p></div>`};
+/* ---- отзывы посетителей и анимация появления ---- */
+let RV=[],RF={name:'',rating:5,text:''},IO=null;
+try{RV=JSON.parse(localStorage.getItem('aura_rv')||'[]')}catch(_){}
+const saveRv=()=>{try{localStorage.setItem('aura_rv',JSON.stringify(RV))}catch(_){}};
+const aRv=()=>{const l=[...RV].sort((a,b)=>(a.st==='pending')!==(b.st==='pending')?(a.st==='pending'?-1:1):b.at-a.at),L={pending:'Ожидает проверки',ok:'Опубликован',no:'Отклонён'};return l.length?l.map(r=>`<div class="bk"><span class="badge ${r.st==='ok'?'ok':r.st==='no'?'no':''}">${L[r.st]}</span><p class="t">${esc(r.name)} · ${r.rating}/5</p><p>${esc(r.text)}</p><p style="color:var(--mut)">${new Date(r.at).toLocaleString('ru-RU')}</p><div class="acts">${r.st==='pending'?`<button class="btn" data-a="rmod" data-v="ok" data-id="${r.id}">Опубликовать</button><button class="btn bad" data-a="rmod" data-v="no" data-id="${r.id}">Отклонить</button>`:''}<button class="btn ghost" data-a="rdel" data-id="${r.id}">Удалить</button></div></div>`).join(''):'<p class="empty">Отзывов пока нет.</p>'};
+function reveal(){const els=[...document.querySelector('main').children].flatMap(c=>c.matches('.sg,.rg,.pg,.mg,.ab,.bg')?[...c.children]:[c]);
+ if(!('IntersectionObserver' in window)){els.forEach(x=>x.classList.add('rv','in'));return}
+ if(!IO)IO=new IntersectionObserver(es=>es.forEach(x=>x.target.classList.toggle('in',x.isIntersecting)),{threshold:.08});
+ IO.disconnect();els.forEach((x,i)=>{x.classList.add('rv');x.style.setProperty('--i',i%4);IO.observe(x)})}
+document.addEventListener('input',e=>{if(e.target.id==='rname')RF.name=e.target.value;if(e.target.id==='rtext')RF.text=e.target.value});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
+ if(a==='rate'){RF.rating=+v;render()}
+ else if(a==='rsend'){const n=RF.name.trim(),t=RF.text.trim();if(n.length<2)return toast('Укажите имя');if(t.length<5)return toast('Напишите отзыв — от 5 символов');RV.push({id:Date.now(),name:n,rating:RF.rating,text:t,st:'pending',at:Date.now()});saveRv();RF.text='';toast('Спасибо! Отзыв появится после проверки');render()}
+ else if(a==='rmod'){const r=RV.find(x=>x.id==el.dataset.id);if(r){r.st=v;saveRv();admin()}}
+ else if(a==='rdel'){RV=RV.filter(x=>x.id!=el.dataset.id);saveRv();admin()}
+});
+/* ---- редактирование всего сайта ---- */
+const NO=new WeakMap(),SKIP='.time,.date,.svc,.rev,.slot,.cl,.go,.stars,.srow,#ov,.toast,textarea,script,style,select,option,input',DEF={bg:'#0b0c0e',paper:'#17191d',gold:'#c0a078',gold2:'#dfc092',ink:'#f2eee7'},TH=[['bg','Фон сайта'],['paper','Карточки и поля'],['gold','Акцентный цвет'],['gold2','Светлый акцент'],['ink','Цвет текста']];
+function eachText(root,fn){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),a=[];let n;while(n=w.nextNode())a.push(n);a.forEach(n=>{const p=n.parentElement;if(!p||p.closest(SKIP))return;const t=(NO.has(n)?NO.get(n):n.nodeValue).trim();if(/[A-Za-zА-Яа-яЁё0-9]/.test(t)&&!t.startsWith('©'))fn(n,t)})}
+function applyTx(){eachText(document.body,(n,o)=>{if(!NO.has(n))NO.set(n,n.nodeValue);const v=CF.tx[o];n.nodeValue=v!=null?NO.get(n).replace(o,()=>v):NO.get(n)});document.title=CF.tx[TITLE0]??TITLE0}
+function applyTh(){Object.keys(DEF).forEach(k=>CF.th[k]?document.documentElement.style.setProperty('--'+k,CF.th[k]):document.documentElement.style.removeProperty('--'+k))}
+function collect(){const keep=done;done=false;const t=document.createElement('div');t.innerHTML=SNAP+TABS.map(x=>`<b>${x[1]}</b>`).join('')+[vBook(),vSvc(),vAbout(),vRev(),vCt()].join('')+'<b>Aura</b><b>Clinic</b><b>Имеются противопоказания. Необходима консультация специалиста.</b><b>Отправить заявку ↗</b>';done=keep;const o=new Set([TITLE0]);eachText(t,(n,x)=>o.add(x));return[...o]}
+const aTx=()=>`<p class="hint" style="text-align:left;margin:0 0 12px">Все тексты сайта: заголовки, описания, подписи, кнопки. Услуги, отзывы и контакты меняются в своих разделах. Измените нужное и нажмите «Сохранить».</p><input id="txq" placeholder="Поиск по текстам" style="margin-bottom:12px">${collect().map(o=>`<div class="txr" data-o="${esc(o)}"><label>${o===TITLE0?'Название вкладки браузера':''}</label><textarea>${esc(CF.tx[o]??o)}</textarea></div>`).join('')}<div class="acts"><button class="btn" data-a="txsave">Сохранить тексты</button><button class="btn ghost" data-a="txreset">Сбросить все тексты</button></div>`;
+const aDs=()=>`<h3>Разделы сайта</h3><p class="lead">Выключенные разделы пропадают из меню. «Запись» отключить нельзя.</p><div class="wrap">${TABS.filter(t=>t[0]!=='book').map(t=>`<button class="time ${CF.hidden.includes(t[0])?'':'on'}" data-a="tabvis" data-v="${t[0]}">${esc(CF.tx[t[1]]||t[1])}</button>`).join('')}</div><h3>Цвета</h3>${TH.map(([k,n])=>`<label>${n}</label><input type="color" class="thc" data-k="${k}" value="${CF.th[k]||DEF[k]}" style="height:46px;padding:4px">`).join('')}<div class="acts" style="margin-top:14px"><button class="btn" data-a="thsave">Применить цвета</button><button class="btn ghost" data-a="threset">Вернуть исходные</button></div><h3>Безопасность</h3><label for="npin">Новый PIN-код</label><input id="npin" type="password" inputmode="numeric" placeholder="От 4 до 12 цифр"><br><br><button class="btn" data-a="pinsave">Сменить PIN</button>`;
+document.addEventListener('input',e=>{if(e.target.id==='txq'){const q=e.target.value.toLowerCase();document.querySelectorAll('.txr').forEach(r=>r.style.display=(r.dataset.o+r.querySelector('textarea').value).toLowerCase().includes(q)?'':'none')}});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
+ if(a==='txsave'){const tx={};document.querySelectorAll('.txr').forEach(r=>{const x=r.querySelector('textarea').value.trim(),o=r.dataset.o;if(x&&x!==o)tx[o]=x});CF.tx=tx;saveCfg();render();toast('Тексты сохранены')}
+ else if(a==='txreset'){CF.tx={};saveCfg();render();admin();toast('Тексты возвращены')}
+ else if(a==='tabvis'){const i=CF.hidden.indexOf(v);i<0?CF.hidden.push(v):CF.hidden.splice(i,1);if(CF.hidden.includes(tab))tab='book';saveCfg();render();admin()}
+ else if(a==='thsave'){const th={};document.querySelectorAll('.thc').forEach(i=>{if(i.value!==DEF[i.dataset.k])th[i.dataset.k]=i.value});CF.th=th;saveCfg();applyTh();toast('Цвета применены')}
+ else if(a==='threset'){CF.th={};saveCfg();applyTh();admin()}
+ else if(a==='pinsave'){const x=$('#npin').value;if(!/^\d{4,12}$/.test(x))return toast('PIN: от 4 до 12 цифр');CF.pin=x;saveCfg();$('#npin').value='';toast('PIN изменён')}
+});
+const ADM=()=>/\/admin\/?$/.test(location.pathname)||location.hash==='#admin';
+document.addEventListener('click',e=>{if(e.target.closest('[data-a="close"]')&&ADM()){try{history.replaceState(null,'',location.pathname.replace(/\/admin\/?$/,'/')||'/')}catch(_){}}});
+applyTh();
+render();
+if(ADM())$('#gear').click();
+</script>
+</body>
+</html>
