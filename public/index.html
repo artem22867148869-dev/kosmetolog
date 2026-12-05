@@ -132,7 +132,15 @@ const TABS=[["book","Запись"],["svc","Услуги"],["about","О клин
 const DOW=['вс','пн','вт','ср','чт','пт','сб'],MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
 let tab='book',F={svc:'',date:'',slot:'',name:'',phone:'',msg:''},done=false,B=[];
 try{B=JSON.parse(localStorage.getItem('aura_b')||'[]')}catch(_){}
-const save=()=>{try{localStorage.setItem('aura_b',JSON.stringify(B))}catch(_){}};
+async function persistState(){
+ if(!window.__ADMIN_AUTH)return;
+ try{
+  const r=await fetch('/api/admin/state',{method:'PUT',headers:{'Content-Type':'application/json'},credentials:'same-origin',
+   body:JSON.stringify({b:B,sv:SV,c:CF,sl:SL,rv:RV})});
+  if(!r.ok)toast('Не удалось сохранить данные на сервере');
+ }catch(e){toast('Нет связи с сервером. Изменения не сохранены');}
+}
+const save=()=>{try{localStorage.setItem('aura_b',JSON.stringify(B))}catch(_){};persistState()};
 const iso=d=>d.toISOString().slice(0,10);
 function days(){const o=[],n=new Date();for(let i=0;i<14;i++){const d=new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()+i));o.push(iso(d))}return o}
 function times(d){const o=[];for(let h=10;h<=20;h++){if((+d.slice(8)*7+h*3)%5===0)continue;const t=h+':00'.padStart(3,'0');const tm=(h<10?'0':'')+h+':00';if(!B.some(b=>b.date===d&&b.time===tm&&b.st!=='no'))o.push(tm)}return o}
@@ -179,19 +187,30 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='slot'){F.slot=v;render()}
  else if(a==='again'){F={svc:'',date:'',slot:'',name:'',phone:'',msg:''};done=false;render()}
  else if(a==='tg'){const u='https://t.me/'+CF.tg.replace('@','');window.open(u,'_blank','noopener')}
- else if(a==='send'){B.push({id:Date.now(),svc:F.svc,date:F.date,time:F.slot,name:F.name.trim(),phone:F.phone.trim(),msg:F.msg.trim(),st:'new'});save();done=true;render();scrollTo({top:0})}
+ else if(a==='send'){const payload={svc:F.svc,date:F.date,time:F.slot,name:F.name.trim(),phone:F.phone.trim(),msg:F.msg.trim()};
+ fetch('/api/bookings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+ .then(async r=>{const x=await r.json();if(!r.ok)throw new Error(x.error||'Не удалось отправить заявку');done=true;render();scrollTo({top:0})})
+ .catch(err=>toast(err.message));}
  else if(a==='close'){$('#ov').innerHTML=''}
- else if(a==='login'){if($('#pin').value===CF.pin)admin();else toast('Неверный код доступа')}
+ else if(a==='login'){
+ const pin=$('#pin').value;
+ fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({pin})})
+ .then(async r=>{const x=await r.json();if(!r.ok)throw new Error(x.error||'Ошибка входа');
+  window.__ADMIN_AUTH=true;const d=await (await fetch('/api/admin/state',{credentials:'same-origin'})).json();
+  B=d.b||[];SV.splice(0,SV.length,...(d.sv||[]));Object.assign(CF,d.c||{});SL=d.sl||[];RV=d.rv||[];
+  applyTh();render();admin();
+ }).catch(err=>toast(err.message));
+}
  else if(a==='st'){const b=B.find(x=>x.id==el.dataset.id);if(b){b.st=v;save();admin()}}
  else if(a==='del'){B=B.filter(x=>x.id!=el.dataset.id);save();admin()}
 });
-$('#gear').onclick=()=>{$('#ov').innerHTML=`<div class="sheet"><header><h2>Панель управления</h2><button class="gear" data-a="close">×</button></header><label for="pin">Код доступа</label><input id="pin" type="password" inputmode="numeric" placeholder="Введите PIN-код"><br><br><button class="btn" data-a="login">Войти</button><p class="hint" style="text-align:left">Данные хранятся в этом браузере.</p></div>`};
+$('#gear').onclick=()=>{$('#ov').innerHTML=`<div class="sheet"><header><h2>Панель управления</h2><button class="gear" data-a="close">×</button></header><label for="pin">Код доступа</label><input id="pin" type="password" inputmode="numeric" placeholder="Введите PIN-код"><br><br><button class="btn" data-a="login">Войти</button><p class="hint" style="text-align:left">Данные хранятся на сервере. Доступ защищён серверным PIN-кодом.</p></div>`};
 function admin(){const L={new:'Новая',ok:'Подтверждена',no:'Отклонена'};
  $('#ov').innerHTML=`<div class="sheet"><header><h2>Заявки <em>${B.length}</em></h2><button class="gear" data-a="close">×</button></header>${B.length?[...B].reverse().map(b=>{const x=dl(b.date);return`<div class="bk"><span class="badge ${b.st}">${L[b.st]}</span><p class="t">${x.w}, ${x.n} ${x.m} · ${b.time}</p><p><b>${esc(b.name)}</b> · <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a></p><p>${esc(b.svc)}</p>${b.msg?`<p style="color:var(--mut)">«${esc(b.msg)}»</p>`:''}<div class="acts">${b.st==='new'?`<button class="btn" data-a="st" data-v="ok" data-id="${b.id}">Подтвердить</button><button class="btn bad" data-a="st" data-v="no" data-id="${b.id}">Отклонить</button>`:''}<button class="btn ghost" data-a="del" data-id="${b.id}">Удалить</button></div></div>`}).join(''):'<p class="empty">Пока заявок нет.</p>'}</div>`}
 /* ---- расширенная админ-панель ---- */
 const CF={addr:'г. Новосибирск, ул. Ленина, 1',hours:'Ежедневно, 10:00–21:00',phone:'+7 (383) 000-00-00',tg:'@aura_nsk',hidden:[],tx:{},th:{},pin:'2468'},HRS=Array.from({length:11},(_,i)=>(i+10)+':00');
 let SL=[],AT='req',AF='new',AH=new Set(),AD='';
-function saveCfg(){try{localStorage.setItem('aura_cfg',JSON.stringify({sv:SV,c:CF,sl:SL}))}catch(_){}}
+function saveCfg(){try{localStorage.setItem('aura_cfg',JSON.stringify({sv:SV,c:CF,sl:SL}))}catch(_){};persistState()}
 (function(){let ok=false;try{const s=JSON.parse(localStorage.getItem('aura_cfg')||'null');if(s){ok=true;if(s.sv&&s.sv.length){SV.length=0;SV.push(...s.sv.filter(x=>x[1]!=='Массаж лица'))}Object.assign(CF,s.c||{});SL=s.sl||[]}}catch(_){}
 if(!ok){const n=new Date();for(let i=0;i<14;i++){const d=iso(new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()+i)));for(let h=10;h<=20;h++)if((+d.slice(8)*7+h*3)%5)SL.push(d+' '+h+':00')}}})();
 function times(d){return SL.filter(s=>s.startsWith(d)).map(s=>s.slice(11)).filter(t=>!B.some(b=>b.date===d&&b.time===t&&b.st!=='no')).sort()}
@@ -219,11 +238,11 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='bkcopy'){const t=$('#bkt');t.select();try{navigator.clipboard.writeText(t.value);toast('Скопировано')}catch(_){toast('Выделите и скопируйте текст вручную')}}
  else if(a==='bkimp'){try{const o=JSON.parse($('#bkt').value);B=o.b||[];SV.length=0;SV.push(...o.sv);Object.assign(CF,o.c||{});SL=o.sl||[];RV=o.rv||RV;save();saveCfg();saveRv();toast('Данные восстановлены');applyTh();render();admin()}catch(_){toast('Не удалось прочитать копию')}}
 });
-$('#gear').onclick=()=>{$('#ov').innerHTML=`<div class="sheet"><header><h2>Панель управления</h2><button class="gear" data-a="close">×</button></header><label for="pin">Код доступа</label><input id="pin" type="password" inputmode="numeric" placeholder="Введите PIN-код"><br><br><button class="btn" data-a="login">Войти</button><p class="hint" style="text-align:left">Данные хранятся в этом браузере.</p></div>`};
+$('#gear').onclick=()=>{$('#ov').innerHTML=`<div class="sheet"><header><h2>Панель управления</h2><button class="gear" data-a="close">×</button></header><label for="pin">Код доступа</label><input id="pin" type="password" inputmode="numeric" placeholder="Введите PIN-код"><br><br><button class="btn" data-a="login">Войти</button><p class="hint" style="text-align:left">Данные хранятся на сервере. Доступ защищён серверным PIN-кодом.</p></div>`};
 /* ---- отзывы посетителей и анимация появления ---- */
 let RV=[],RF={name:'',rating:5,text:''},IO=null;
 try{RV=JSON.parse(localStorage.getItem('aura_rv')||'[]')}catch(_){}
-const saveRv=()=>{try{localStorage.setItem('aura_rv',JSON.stringify(RV))}catch(_){}};
+const saveRv=()=>{try{localStorage.setItem('aura_rv',JSON.stringify(RV))}catch(_){};persistState()};
 const aRv=()=>{const l=[...RV].sort((a,b)=>(a.st==='pending')!==(b.st==='pending')?(a.st==='pending'?-1:1):b.at-a.at),L={pending:'Ожидает проверки',ok:'Опубликован',no:'Отклонён'};return l.length?l.map(r=>`<div class="bk"><span class="badge ${r.st==='ok'?'ok':r.st==='no'?'no':''}">${L[r.st]}</span><p class="t">${esc(r.name)} · ${r.rating}/5</p><p>${esc(r.text)}</p><p style="color:var(--mut)">${new Date(r.at).toLocaleString('ru-RU')}</p><div class="acts">${r.st==='pending'?`<button class="btn" data-a="rmod" data-v="ok" data-id="${r.id}">Опубликовать</button><button class="btn bad" data-a="rmod" data-v="no" data-id="${r.id}">Отклонить</button>`:''}<button class="btn ghost" data-a="rdel" data-id="${r.id}">Удалить</button></div></div>`).join(''):'<p class="empty">Отзывов пока нет.</p>'};
 function reveal(){const els=[...document.querySelector('main').children].flatMap(c=>c.matches('.sg,.rg,.pg,.mg,.ab,.bg')?[...c.children]:[c]);
  if(!('IntersectionObserver' in window)){els.forEach(x=>x.classList.add('rv','in'));return}
@@ -232,7 +251,10 @@ function reveal(){const els=[...document.querySelector('main').children].flatMap
 document.addEventListener('input',e=>{if(e.target.id==='rname')RF.name=e.target.value;if(e.target.id==='rtext')RF.text=e.target.value});
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
  if(a==='rate'){RF.rating=+v;render()}
- else if(a==='rsend'){const n=RF.name.trim(),t=RF.text.trim();if(n.length<2)return toast('Укажите имя');if(t.length<5)return toast('Напишите отзыв — от 5 символов');RV.push({id:Date.now(),name:n,rating:RF.rating,text:t,st:'pending',at:Date.now()});saveRv();RF.text='';toast('Спасибо! Отзыв появится после проверки');render()}
+ else if(a==='rsend'){const n=RF.name.trim(),t=RF.text.trim();if(n.length<2)return toast('Укажите имя');if(t.length<5)return toast('Напишите отзыв — от 5 символов');
+ fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,rating:RF.rating,text:t})})
+ .then(async r=>{const x=await r.json();if(!r.ok)throw new Error(x.error||'Не удалось отправить отзыв');RF.text='';toast('Спасибо! Отзыв появится после проверки');})
+ .catch(err=>toast(err.message));}
  else if(a==='rmod'){const r=RV.find(x=>x.id==el.dataset.id);if(r){r.st=v;saveRv();admin()}}
  else if(a==='rdel'){RV=RV.filter(x=>x.id!=el.dataset.id);saveRv();admin()}
 });
@@ -251,13 +273,18 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!
  else if(a==='tabvis'){const i=CF.hidden.indexOf(v);i<0?CF.hidden.push(v):CF.hidden.splice(i,1);if(CF.hidden.includes(tab))tab='book';saveCfg();render();admin()}
  else if(a==='thsave'){const th={};document.querySelectorAll('.thc').forEach(i=>{if(i.value!==DEF[i.dataset.k])th[i.dataset.k]=i.value});CF.th=th;saveCfg();applyTh();toast('Цвета применены')}
  else if(a==='threset'){CF.th={};saveCfg();applyTh();admin()}
- else if(a==='pinsave'){const x=$('#npin').value;if(!/^\d{4,12}$/.test(x))return toast('PIN: от 4 до 12 цифр');CF.pin=x;saveCfg();$('#npin').value='';toast('PIN изменён')}
+ else if(a==='pinsave'){const x=$('#npin').value;if(!/^\d{4,12}$/.test(x))return toast('PIN: от 4 до 12 цифр');toast('PIN меняется в Render → Environment → ADMIN_PIN.');$('#npin').value=''}
 });
 const ADM=()=>/\/admin\/?$/.test(location.pathname)||location.hash==='#admin';
 document.addEventListener('click',e=>{if(e.target.closest('[data-a="close"]')&&ADM()){try{history.replaceState(null,'',location.pathname.replace(/\/admin\/?$/,'/')||'/')}catch(_){}}});
-applyTh();
-render();
-if(ADM())$('#gear').click();
+(async function initFromServer(){
+ try{
+  const r=await fetch('/api/public',{cache:'no-store'});if(!r.ok)throw new Error('api');
+  const d=await r.json();SV.splice(0,SV.length,...(d.sv||[]));Object.assign(CF,d.c||{});
+  SL=d.sl||[];RV=d.rv||[];B=[];applyTh();render();
+ }catch(e){applyTh();render();toast('Не удалось загрузить данные с сервера');}
+ if(ADM())$('#gear').click();
+})();
 </script>
 </body>
 </html>

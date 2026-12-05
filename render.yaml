@@ -2,7 +2,16 @@ services:
   - type: web
     name: aura-site
     runtime: node
-    plan: free
-    buildCommand: "true"
+    plan: starter
+    buildCommand: "npm install"
     startCommand: node server.js
     healthCheckPath: /health
+    envVars:
+      - key: DATA_DIR
+        value: /var/data
+      - key: ADMIN_PIN
+        sync: false
+    disk:
+      name: aura-data
+      mountPath: /var/data
+      sizeGB: 1
