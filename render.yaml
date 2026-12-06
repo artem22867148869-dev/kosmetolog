@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: aura-site
+    name: kosmetolognsk
     runtime: node
     plan: starter
     buildCommand: "npm install"
