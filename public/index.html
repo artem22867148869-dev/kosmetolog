@@ -179,7 +179,7 @@ main .lead{max-width:650px;line-height:1.8}
 <div class="eyebrow">Клиника эстетической косметологии</div>
 <h1>Красота, в которой <em>есть вы.</em></h1>
 <p>Современная косметология с бережным отношением к вашей естественной красоте. Внимание к деталям, индивидуальный план и честные рекомендации.</p>
-<div class="hero-actions"><button class="btn" data-a="tab" data-v="book">Записаться на консультацию ↗</button><button class="hero-link" data-a="tab" data-v="svc">Выбрать процедуру</button></div>
+<div class="hero-actions"><button class="btn" data-a="consult">Записаться на консультацию ↗</button><button class="hero-link" data-a="tab" data-v="svc">Выбрать процедуру</button></div>
 <div class="cards"><div class="fc"><strong>Индивидуально</strong><span>Подход к каждой коже</span></div><div class="fc"><strong>С заботой</strong><span>На каждом этапе</span></div></div>
 <div class="note">Естественный результат начинается с заботы о себе</div>
 </div>
@@ -215,7 +215,7 @@ function vBook(){
  if(done)return`<div class="ok-screen" data-own><div class="mark">a</div><h2>${esc(K('oh'))}${K('oem')?' <em>'+esc(K('oem'))+'</em>':''}</h2><p class="lead">${esc(K('op'))}</p><button class="btn" data-a="again">${esc(K('ob'))}</button></div>`;
  const ds=days(),ts=F.date?times(F.date):[];
  return`<div class="bg"><div><div class="eyebrow" data-own>${esc(K('eyebrow'))}</div><h2 data-own>${esc(K('h'))}${K('em')?' <em>'+esc(K('em'))+'</em>':''}</h2><p class="lead" data-own>${esc(K('lead'))}</p>
- <h3 data-own>${esc(K('hs'))}</h3><div class="wrap">${SV.map(s=>`<button class="time ${F.svc===s[1]?'on':''}" data-a="pick" data-v="${s[1]}">${s[1]}</button>`).join('')}</div>
+ <h3 data-own>${esc(K('hs'))}</h3><div class="wrap"><button class="time ${F.svc==='Консультация косметолога'?'on':''}" data-a="pick" data-v="Консультация косметолога">Консультация косметолога</button>${SV.map(s=>`<button class="time ${F.svc===s[1]?'on':''}" data-a="pick" data-v="${s[1]}">${s[1]}</button>`).join('')}</div>
  <h3 data-own>${esc(K('ht'))}</h3><div class="row">${ds.map(d=>{const x=dl(d);return`<button class="date ${F.date===d?'on':''}" data-a="date" data-v="${d}"><small>${x.w}</small><b>${x.n}</b><small>${x.m}</small></button>`}).join('')}</div>
  ${F.date?`<div class="wrap" style="margin-top:12px">${ts.length?ts.map(t=>`<button class="time ${F.slot===t?'on':''}" data-a="slot" data-v="${t}">${t}</button>`).join(''):`<p class="empty" data-own>${esc(K('empty'))}</p>`}</div>`:`<p class="empty" data-own>${esc(K('empty'))}</p>`}
  </div><div><h3 data-own>${esc(K('hc'))}</h3><label for="name" data-own>${esc(K('ln'))}</label><input id="name" maxlength="50" autocomplete="name" placeholder="${esc(K('pn'))}" value="${esc(F.name)}">
@@ -246,6 +246,7 @@ document.addEventListener('input',e=>{if(['name','phone','msg'].includes(e.targe
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v;
  if(a!=='tab'&&tab==='book')sync();
  if(a==='tab'){tab=v;render();scrollTo({top:0})}
+ else if(a==='consult'){F.svc='Консультация косметолога';F.date='';F.slot='';tab='book';done=false;render();scrollTo({top:0,behavior:'smooth'})}
  else if(a==='pick'){F.svc=v;render()}
  else if(a==='go'){F.svc=v;tab='book';render();scrollTo({top:0,behavior:'smooth'})}
  else if(a==='date'){F.date=v;F.slot='';render()}
